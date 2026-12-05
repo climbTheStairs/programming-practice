@@ -3,13 +3,10 @@ highest = []
 def get_elf():
     curr = 0
     while True:
-        try:
-            l = input()
-        except EOFError:
-            return curr, False
-        if l == "":
-            return curr, True
-        curr += int(l)
+        ln = input()
+        if ln == "":
+            return curr
+        curr += int(ln)
 
 def store_highest(curr):
     for i, v in enumerate(highest):
@@ -19,9 +16,11 @@ def store_highest(curr):
     highest.append(curr)
 
 while True:
-    curr, more = get_elf()
-    store_highest(curr)
-    if not more:
+    try:
+        curr = get_elf()
+    except EOFError:
         break
+    store_highest(curr)
 
+print(highest[-1])
 print(sum(highest[-3:]))

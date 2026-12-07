@@ -1,9 +1,7 @@
-import sys
-
 p1 = 0
 p2 = 0
 trees = set()
-for r1, ln in enumerate(sys.stdin):
+for r1, ln in enumerate(open("input.txt")):
     ln = [c1 for c1, v in enumerate(ln) if v == "#"]
     for i, c1 in enumerate(ln):
         for c2 in ln[:i]:

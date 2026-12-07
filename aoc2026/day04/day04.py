@@ -1,5 +1,3 @@
-import sys
-
 def shortest(ln):
     for minlen in range(1, len(ln)):
         if is_enough(list(ln), minlen):
@@ -15,6 +13,6 @@ def is_enough(ln, minlen):
     return True
 
 tot = 0
-for ln in sys.stdin:
+for ln in open("input.txt"):
     tot += shortest(ln.rstrip("\n"))
 print(tot)

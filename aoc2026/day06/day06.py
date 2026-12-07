@@ -1,7 +1,5 @@
-import sys
-
 graph = {}
-for ln in sys.stdin:
+for ln in open("input.txt"):
     x, rest = ln.rstrip("\n").split("-")
     for y in rest.split(","):
         graph[x] = graph.get(x, ()) + (y,)

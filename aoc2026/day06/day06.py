@@ -2,8 +2,8 @@ graph = {}
 for ln in open("input.txt"):
     x, rest = ln.rstrip("\n").split("-")
     for y in rest.split(","):
-        graph[x] = graph.get(x, ()) + (y,)
-        graph[y] = graph.get(y, ()) + (x,)
+        graph[x] = graph.get(x, set()) | {y}
+        graph[y] = graph.get(y, set()) | {x}
 corners = [k for k, v in graph.items() if len(v) == 2]
 
 # p1
